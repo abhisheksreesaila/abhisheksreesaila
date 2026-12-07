@@ -16,6 +16,4 @@
 
 <a href="https://github.com/abhisheksreesaila/fh-saas"><img src="assets/fh-saas.svg" width="49%" alt="fh-saas: FastHTML for SaaS apps"></a>&nbsp;<a href="https://github.com/abhisheksreesaila/personalnote"><img src="assets/personalnote.svg" width="49%" alt="PersonalNote: a personal notebook with real mind maps"></a>
 
-<a href="https://github.com/abhisheksreesaila/travelos"><img src="assets/gitaway.svg" width="49%" alt="GitAway: plan a trip, share it, let friends fork it"></a>&nbsp;<a href="https://github.com/abhisheksreesaila/abode"><img src="assets/abode.svg" width="49%" alt="Abode: one home for all your coding agents"></a>
-
 <p align="center"><sub><a href="https://abhisheksreesaila.github.io/omxlabs/">omxlabs</a> &nbsp;·&nbsp; <a href="https://www.youtube.com/@mojomondayai">Mojo Monday on YouTube</a> &nbsp;·&nbsp; every number comes from a script, on one RTX 3090</sub></p>
