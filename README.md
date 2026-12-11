@@ -2,7 +2,7 @@
 
 <img src="assets/label-apps.svg" width="100%" alt="01 · The apps">
 
-<a href="https://github.com/abhisheksreesaila/omxcode"><img src="assets/omxplorer.svg" width="49%" alt="omxplorer: ask your data in a sentence"></a>&nbsp;<a href="https://github.com/abhisheksreesaila/omxcode/tree/main/examples/console"><img src="assets/omxconsole.svg" width="49%" alt="omxconsole: your GPU as a private, OpenAI-compatible model server"></a>
+<a href="https://omxlabs.tech/omxcode/omxome.html"><img src="assets/omxome.svg" width="32.4%" alt="omxome: give your home the X factor"></a>&nbsp;<a href="https://github.com/abhisheksreesaila/omxcode"><img src="assets/omxplorer.svg" width="32.4%" alt="omxplorer: ask your data in a sentence"></a>&nbsp;<a href="https://github.com/abhisheksreesaila/omxcode/tree/main/examples/console"><img src="assets/omxconsole.svg" width="32.4%" alt="omxconsole: your GPU as a private, OpenAI-compatible model server"></a>
 
 <img src="assets/label-tech.svg" width="100%" alt="02 · Under the hood">
 

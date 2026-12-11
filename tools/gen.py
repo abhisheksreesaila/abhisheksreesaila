@@ -25,6 +25,7 @@ text{{font-family:G,system-ui,sans-serif;fill:{INK}}} .m{{font-family:GM,ui-mono
 
 ICONS = {
   "pert": "<rect x='3' y='3' width='5' height='5' rx='1' fill='currentColor'/><rect x='9.5' y='3' width='5' height='5' rx='1'/><rect x='16' y='3' width='5' height='5' rx='1'/><rect x='3' y='9.5' width='5' height='5' rx='1'/><rect x='9.5' y='9.5' width='5' height='5' rx='1'/><rect x='16' y='9.5' width='5' height='5' rx='1' fill='currentColor'/><rect x='3' y='16' width='5' height='5' rx='1'/><rect x='9.5' y='16' width='5' height='5' rx='1' fill='currentColor'/><rect x='16' y='16' width='5' height='5' rx='1'/>",
+  "ome": "<path d='M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/><circle cx='12' cy='13.5' r='2.5' fill='currentColor'/>",
   "plorer": "<circle cx='12' cy='12' r='10'/><path d='m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z'/>",
   "core": "<path d='M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z'/><path d='M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z'/><path d='M12 2v2'/><path d='M12 22v-2'/><path d='m17 20.66-1-1.73'/><path d='M11 10.27 7 3.34'/><path d='m20.66 17-1.73-1'/><path d='m3.34 7 1.73 1'/><path d='M14 12h8'/><path d='M2 12h2'/><path d='m20.66 7-1.73 1'/><path d='m3.34 17 1.73-1'/><path d='m17 3.34-1 1.73'/><path d='m11 13.73-4 6.93'/>",
   "code": "<path d='m18 16 4-4-4-4'/><path d='m6 8-4 4 4 4'/><path d='m14.5 4-5 16'/>",
@@ -36,8 +37,8 @@ ICONS = {
   "map": "<path d='M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z'/><path d='M15 5.764v15'/><path d='M9 3.236v15'/>",
   "house": "<path d='M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8'/><path d='M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/>",
 }
-COL = {"plorer": "#3ccf6e", "console": "#ff9f40", "core": "#4aa8ff", "code": "#ff5d6c", "qua": "#c084fc", "pert": "#f5c451", "labs": INK}
-ORDER = ["plorer", "console", "core", "code", "qua"]
+COL = {"ome": "#3fc8b0", "plorer": "#3ccf6e", "console": "#ff9f40", "core": "#4aa8ff", "code": "#ff5d6c", "qua": "#c084fc", "pert": "#f5c451", "labs": INK}
+ORDER = ["ome", "plorer", "console", "core", "code", "qua"]
 
 
 def mark(icon, x, y, s, c, tint=True, cls=""):
@@ -72,7 +73,7 @@ def write(name, s):
 # ---------- the hero: omxlabs, filled with the five product colours like liquid in the flask ----------
 def hero():
     W, H = 1280, 560
-    stops = "".join(f"<stop offset='{i/10:.2f}' stop-color='{COL[ORDER[i%5]]}'/>" for i in range(11))
+    stops = "".join(f"<stop offset='{i/12:.3f}' stop-color='{COL[ORDER[i%len(ORDER)]]}'/>" for i in range(13))
     css = f"""
     .wv{{animation:drift 7s linear infinite}} .wv2{{animation:drift 11s linear infinite reverse}}
     .fill{{animation:fill 2.4s {SPRING} .3s both}} .hue{{animation:hue 24s linear infinite}}
@@ -84,16 +85,16 @@ def hero():
     head_y = 318
     # bubbles rise through the liquid and out of the letters
     bubbles = "".join(
-        f"<circle class='b' cx='{x}' cy='{head_y-30}' r='{r}' fill='{COL[ORDER[i%5]]}' style='--d:{d}s;--t:{t}s;--h:-{hh}px'/>"
+        f"<circle class='b' cx='{x}' cy='{head_y-30}' r='{r}' fill='{COL[ORDER[i%len(ORDER)]]}' style='--d:{d}s;--t:{t}s;--h:-{hh}px'/>"
         for i, (x, r, d, t, hh) in enumerate([(120, 4, .2, 3.4, 95), (215, 3, 1.4, 3, 80), (330, 5, 2.2, 3.8, 100), (430, 3, .8, 2.9, 85), (540, 4, 1.9, 3.5, 100), (600, 3, 2.9, 3.1, 70), (270, 2.5, 3.3, 2.7, 60)]))
     pills, x = [], 64
-    names = {"plorer": "omxplorer", "console": "omxconsole", "core": "omxcore", "code": "omxcode", "qua": "omxqua"}
+    names = {"ome": "omxome", "plorer": "omxplorer", "console": "omxconsole", "core": "omxcore", "code": "omxcode", "qua": "omxqua"}
     for i, k in enumerate(ORDER):
-        w = 52 + len(names[k]) * 9.6
+        w = 54 + len(names[k]) * 9.4 + (10 if k == 'ome' else 6 if k == 'qua' else 0)
         pills.append(f"<g class='pop' style='animation-delay:{1.4+i*.09:.2f}s;transform-origin:{x+w/2}px 478px'>"
                      f"<rect x='{x}' y='456' width='{w:.0f}' height='44' rx='22' fill='{S1}' stroke='{LINE}'/>"
                      f"{mark(k, x+8, 464, 28, COL[k])}<text x='{x+44}' y='484' font-size='16' font-weight='550'>{names[k]}</text></g>")
-        x += w + 10
+        x += w + 8
     body = f"""
     <defs>
       <linearGradient id='g' x1='0' x2='1400' gradientUnits='userSpaceOnUse' spreadMethod='repeat'>{stops}</linearGradient>
@@ -121,7 +122,7 @@ def hero():
     </g>
     <line x1='64' x2='{W-64}' y1='416' y2='416' stroke='{LINE}'/>
     {''.join(pills)}
-    <text class='m rise' x='{W-64}' y='484' font-size='14' text-anchor='end' style='fill:{INK2};animation-delay:2s'>two apps · three technologies →</text>
+    <text class='m rise' x='{W-64}' y='484' font-size='14' text-anchor='end' style='fill:{INK2};animation-delay:2s'>3 apps · 3 technologies →</text>
     """
     write("hero.svg", svg(W, H, body, css, "omxlabs: every kind of data, one GPU, built for people and agents"))
 
@@ -218,16 +219,17 @@ def label(file, num, text, sub):
 
 
 hero()
-card("plorer", "omxplorer", "app · data", ["Ask your data in a sentence: sheets, charts, video", "and documents on one GPU. Every button is a tool", "an agent can call."], "100M rows · a filter to pixels in 30 ms", "30 ms", delay=0)
-card("console", "omxconsole", "app · local AI", ["Your GPU as a private, OpenAI-compatible", "model server, rebuilt in Mojo with omxcode:", "the AI supplier for every app."], "written in omxcode · building now", "1 cmd", delay=.1)
-card("core", "omxcore", "the engine", ["SQL on your CPU and your GPU,", "over the files you already have.", "NVIDIA, AMD and Apple Silicon."], "22 TPC-H queries, SF10 · DuckDB 5.08 s", "3.15 s", w=420, h=328, delay=.2)
-card("code", "omxcode", "the framework", ["Write an app once in Mojo: native", "on Linux, the web and the Mac,", "and an agent can drive it."], "Linux · Web · Mac · phones next", None, w=420, h=328, delay=.3)
-card("qua", "omxqua", "the look", ["Google's solid surfaces, Apple's", "springs, touch first. The look of", "every app here, this page too."], "MIT · phone and web", None, w=420, h=328, delay=.4)
+card("ome", "omxome", "app · home", ["Give your home the X factor.", "A quiet Pixel Tablet screen with Luma,", "thinking on your desktop GPU."], "0 cloud calls · Pixel Tablet + 3090", "0 cloud", w=420, h=328, delay=0)
+card("plorer", "omxplorer", "app · data", ["Ask your data in a sentence: sheets,", "charts, video and docs on one GPU.", "Every button is a tool agents call."], "100M rows · filter to pixels in 30 ms", "30 ms", w=420, h=328, delay=.1)
+card("console", "omxconsole", "app · local AI", ["Your GPU as a private, OpenAI-", "compatible model server, rebuilt in", "Mojo with omxcode for every app."], "written in omxcode · building now", "1 cmd", w=420, h=328, delay=.2)
+card("core", "omxcore", "the engine", ["SQL on your CPU and your GPU,", "over the files you already have.", "NVIDIA, AMD and Apple Silicon."], "22 TPC-H queries, SF10 · DuckDB 5.08 s", "3.15 s", w=420, h=328, delay=.3)
+card("code", "omxcode", "the framework", ["Write an app once in Mojo: native", "on Linux, the web and the Mac,", "and an agent can drive it."], "Linux · Web · Mac · phones next", None, w=420, h=328, delay=.4)
+card("qua", "omxqua", "the look", ["Google's solid surfaces, Apple's", "springs, touch first. The look of", "every app here, this page too."], "MIT · phone and web", None, w=420, h=328, delay=.5)
 side("layers", "fh-saas", "the SaaS core · Python", "FastHTML for SaaS apps. Login, billing and tenants in plain Python.")
 side("note", "PersonalNote", "Python · FastHTML", "A personal notebook with a modern interface and real mind maps.")
 side("map", "GitAway", "Python · FastHTML", "Plan a trip, share it, let friends fork it.")
 side("house", "Abode", "TypeScript", "One home for all your coding agents, with local voice.")
-label("label-apps.svg", "01", "The apps", "What you open. Both run on the GPU you already own.")
+label("label-apps.svg", "01", "The apps", "What you open. All three run on the GPU you already own.")
 label("label-tech.svg", "02", "Under the hood", "Three technologies, all in Mojo, each usable on its own.")
 label("label-also.svg", "04", "Also building", "Python and TypeScript, for the web.")
 label("label-research.svg", "03", "Research", "Experiments, written up with what worked and what didn't.")
