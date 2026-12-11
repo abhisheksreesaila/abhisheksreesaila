@@ -231,4 +231,4 @@ label("label-apps.svg", "01", "The apps", "What you open. Both run on the GPU yo
 label("label-tech.svg", "02", "Under the hood", "Three technologies, all in Mojo, each usable on its own.")
 label("label-also.svg", "04", "Also building", "Python and TypeScript, for the web.")
 label("label-research.svg", "03", "Research", "Experiments, written up with what worked and what didn't.")
-research("pert", "omxpert dispatch", ["Only the experts you need. Learn which experts of a", "mixture-of-experts model your work uses, predict them,", "load only those. gpt-oss-120b on a 16 GB Mac, unquantized."], "1.04 → 2.96 tok/s · +11 pts personal profile · llama.cpp patch · MIT")
+research("pert", "omxpert", ["Only the experts you need. Learn which experts of a", "mixture-of-experts model your work uses, predict them,", "load only those. gpt-oss-120b on a 16 GB Mac, unquantized."], "1.04 → 2.96 tok/s · +11 pts personal profile · llama.cpp patch · MIT")

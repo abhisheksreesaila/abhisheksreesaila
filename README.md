@@ -10,7 +10,7 @@
 
 <img src="assets/label-research.svg" width="100%" alt="03 · Research">
 
-<a href="https://abhisheksreesaila.github.io/omxpert-dispatch/"><img src="assets/omxpert.svg" width="100%" alt="omxpert dispatch, an omxlabs research project: learn which experts of a mixture-of-experts model your work needs, and load only those. gpt-oss-120b on a 16 GB Mac."></a>
+<a href="https://abhisheksreesaila.github.io/omxpert/"><img src="assets/omxpert.svg" width="100%" alt="omxpert, an omxlabs research project: learn which experts of a mixture-of-experts model your work needs, and load only those. gpt-oss-120b on a 16 GB Mac."></a>
 
 <img src="assets/label-also.svg" width="100%" alt="04 · Also building">
 
